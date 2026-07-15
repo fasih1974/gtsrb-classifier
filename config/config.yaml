@@ -1,0 +1,24 @@
+seed: 42
+data_dir: "data"
+image_size: 48
+batch_size: 64
+num_workers: 2
+val_split: 0.15
+num_classes: 43
+
+training:
+  epochs: 8
+  learning_rate: 0.001
+  patience: 3
+
+# Basic hyperparameter tuning: each candidate learning rate is trained for a
+# few short epochs and compared on the validation set (never the test set).
+# Kept small on purpose - this is a CPU-budget search, not a grid sweep.
+tuning:
+  learning_rates: [0.0005, 0.001, 0.003]
+  epochs: 3
+
+paths:
+  baseline_model: "outputs/baseline.pth"
+  transfer_model: "outputs/transfer.pth"
+  label_map: "outputs/label_map.yaml"
