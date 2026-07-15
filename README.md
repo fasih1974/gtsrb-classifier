@@ -99,6 +99,18 @@ tuning. Results are logged as a table and saved to
 `outputs/tuning_baseline.yaml`; the winning learning rate is then set as
 `training.learning_rate` for the full training run.
 
+**Results (baseline, 3 epochs per candidate, validation set):**
+
+| Learning rate | Best val loss | Best val accuracy |
+|---------------|--------------|-------------------|
+| **0.001**     | **0.4850**   | **78.2%**         |
+| 0.0005        | 0.9078       | 65.4%             |
+| 0.003         | 0.9561       | 63.9%             |
+
+`0.001` wins clearly: `0.0005` converges too slowly within the budget, while
+`0.003` is unstable early on. The final models are trained with the winning
+value (`training.learning_rate: 0.001`).
+
 This is deliberately a small, honest search (a handful of sensible values,
 short runs) rather than a grid sweep - on a CPU-only budget that gives most of
 the benefit at a fraction of the cost.
